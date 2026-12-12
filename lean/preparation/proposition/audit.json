@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The threshold includes three and the quantifier also includes fractional cutoffs between consecutive integers.",
+      "clause": "real-cutoff",
+      "conclusion": "Each real number satisfying the threshold is subject to the same strict lower bound on the normalized reciprocal sum.",
+      "definitions": "The quantity under the square root is the real cutoff. Its natural floor is used to determine the summation indices.",
+      "dependencies": "Mathlib supplies the real type and its ordered-field comparison, which give the threshold its usual meaning.",
+      "hypotheses": "The implication starts with the real inequality that three is less than or equal to the cutoff.",
+      "nonvacuity": "There are eligible cutoffs, including three and any real point strictly between three and four.",
+      "quantifiers": "The binder ranges over all real cutoffs, in agreement with the unqualified cutoff in Sun’s final assertion and its summatory-function context.",
+      "scope_and_credit": "The cutoff and threshold are part of Zhi-Wei Sun’s lower-bound clause on preprint page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An integer cutoff contributes the term at that integer. For a fractional cutoff the last index is the preceding integer.",
+      "clause": "inclusive-index",
+      "conclusion": "The term at the last eligible index contributes to the sum, as required by the weak index inequality in the source formula.",
+      "definitions": "The closed natural interval beginning at one and ending at the natural floor contains exactly the positive integers at most the cutoff.",
+      "dependencies": "Mathlib supplies the natural floor, the closed finite interval and the finite sum used to express the index convention.",
+      "hypotheses": "The real cutoff is at least three, so its natural floor agrees with the usual floor and is at least three.",
+      "nonvacuity": "The first three positive integer indices belong to the range for each cutoff that satisfies the hypothesis.",
+      "quantifiers": "For each eligible cutoff, the finite sum ranges over all positive integer indices that do not exceed it.",
+      "scope_and_credit": "The index convention is taken from the reciprocal sum in Equation One dot Twenty-Two on Sun’s page seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The list at one is empty. Repeated copies of a prime count separately, so the count at four is two.",
+      "clause": "prime-factor-count",
+      "conclusion": "This count enters the exponent for the sign of each reciprocal term and preserves multiplicities from the source.",
+      "definitions": "The length of the list of prime factors counts repeated occurrences. This is the capital Omega convention in the abstract.",
+      "dependencies": "Mathlib provides the list of prime factors with multiplicities and the natural number length of that list.",
+      "hypotheses": "Only positive integer inputs arise because the finite interval starts at one.",
+      "nonvacuity": "The sum always includes one, and it can include composites with repeated prime factors as the cutoff increases.",
+      "quantifiers": "Every positive integer in the summation range receives its own prime factor count.",
+      "scope_and_credit": "Zhi-Wei Sun specifies the capital Omega convention in the abstract and uses it in Equation One dot Twenty-Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At one the signed reciprocal is negative one. The terms at two and three are negative one half and positive one third.",
+      "clause": "weighted-reciprocal",
+      "conclusion": "The formula divides the parity sign by the real value of the index, giving the signed reciprocal used by Sun.",
+      "definitions": "The sum and the difference of the index and its prime factor count differ by twice the count. Powers of negative one therefore have the same sign.",
+      "dependencies": "Mathlib supplies real division and natural powers of real numbers. The parity identity uses elementary integer arithmetic.",
+      "hypotheses": "The natural index is positive throughout the summation interval, so its cast to the reals is a nonzero denominator.",
+      "nonvacuity": "At cutoff three the interval has all three terms and their sum is negative seven sixths.",
+      "quantifiers": "The term formula is applied to each of the positive integer indices in the finite sum.",
+      "scope_and_credit": "The signed reciprocal is the term in Sun’s Equation One dot Twenty-Two. The natural exponent expresses the same parity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sum is constant on the half-open interval from three to four, while its square root factor varies within the interval.",
+      "clause": "real-normalization",
+      "conclusion": "The sum is multiplied by the square root of the cutoff in the lower-bound expression.",
+      "definitions": "The real square root acts on the real cutoff appearing in the universal binder. The floor acts only in the summation interval.",
+      "dependencies": "Mathlib supplies the real square root and real multiplication used in this normalization.",
+      "hypotheses": "The cutoff is at least three, so the real square root is evaluated at a positive number.",
+      "nonvacuity": "At the cutoff three the factor is the square root of three, and at a fractional cutoff above three it is larger.",
+      "quantifiers": "For each real cutoff covered by the hypothesis, the square root is evaluated at that same cutoff.",
+      "scope_and_credit": "The factor appears in the final lower-bound clause of Sun’s Hypothesis One dot One, part two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold includes cutoff three. Equality with the proposed bound would already violate the strict conclusion.",
+      "clause": "strict-lower-bound",
+      "conclusion": "The product is the larger quantity in a strict real comparison, matching the greater-than relation on preprint page seven.",
+      "definitions": "The left side of the Lean comparison is negative twenty-three tenths. This is exactly the decimal negative two point three used by Sun.",
+      "dependencies": "Real division expresses the decimal constant exactly, and the real order expresses the strict comparison.",
+      "hypotheses": "The implication inherits the inclusive lower threshold of three on the real cutoff.",
+      "nonvacuity": "Cutoff three is admissible and the normalized sum is a real number there, so the universal comparison has a nonempty domain.",
+      "quantifiers": "The displayed lower bound applies at every real cutoff from three onward.",
+      "scope_and_credit": "This is the final clause of part two of Sun’s Hypothesis One dot One. The zero limit and the conditional result in Theorem One dot Five address separate assertions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4b77c876169623808ea1f00dd61aa6e6e92e16dcf40dd58ff9f3935850ecbb1a",
+  "repository": "lean4human/L4H-20261212-031233-8A21-NormalizedParityWeightedReciprocalSumHasStrictLowerBound",
+  "reviewer_operation": "site-review-zgQfWfxWycd1iEMDyE_H9Uz1uT-TfOPI67kj_2o2x8A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source is Zhi-Wei Sun’s thirteenth preprint version. Its abstract defines the prime-factor count, and the last assertion on preprint page seven in part two of Hypothesis One dot One uses the reciprocal sum from Equation One dot Twenty-Two. The audit covers the entire stated lower bound, including the real cutoff and its inclusive threshold, the positive integer index range, the multiplicity count, the signed reciprocal, the square root of the cutoff and the strict comparison with negative twenty-three tenths. The sign assertion and strict upper bound are each posed separately on that page.",
+  "source_digest": "77c43879ad46c774ec16451da55a92666a68b1d0a90e67de5be13d2312504ad7",
+  "target_id": "proposition"
+}
