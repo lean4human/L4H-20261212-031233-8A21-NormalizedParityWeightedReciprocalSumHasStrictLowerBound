@@ -24,6 +24,30 @@
           "value": "这项猜想对平方根归一化的倒数和提出一个显式下界，每项的符号由整数及其素因子总数的奇偶性决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The real cutoff three is allowed and includes the index three. At the index one the prime factor list is empty and the summand is negative one. At any integer cutoff the sum includes its last index.",
+        "correspondence": {
+          "conclusion": "The product of the reciprocal sum and the square root of the real cutoff is strictly greater than negative twenty-three tenths.",
+          "correspondence": "Lean quantifies over the reals, uses a closed natural-number interval through the natural floor, counts the full list of prime factors, uses an exponent of matching parity, and writes the strict lower bound with the smaller real quantity on the left.",
+          "definitions": "Each term is the reciprocal of a positive integer multiplied by negative one to an exponent of the same parity as the index minus its prime factor count with multiplicity. The positive indices stop at the floor of the cutoff.",
+          "hypotheses": "The cutoff ranges over all real numbers at least three. The indices in the finite sum range over positive integers.",
+          "reviewer": "site-review-zgQfWfxWycd1iEMDyE_H9Uz1uT-TfOPI67kj_2o2x8A",
+          "scope": "The source separately asserts this lower bound in the last clause of part two. This target expresses that clause and the definitions it uses.",
+          "source_statement": "The final assertion in part two of Hypothesis One dot One on preprint page seven asks for a strict lower bound for the square root normalized reciprocal sum. Equation One dot Twenty-Two defines the sum used in the bound."
+        },
+        "dependencies": "The statement uses Mathlib for real numbers, real square roots, the natural floor, finite interval sums and the multiplicity list of prime factors. Sun defines the counting function in the abstract and the reciprocal sum on page seven.",
+        "domains": "The cutoff and the reciprocal sum are real. The summation index and the prime factor count are natural numbers, and each index used as a real denominator is positive.",
+        "evidence": {
+          "audit_sha256": "613cfb01b50a66faec4ffbff1a2985d62864db514fec9c108975a8c5424e45fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4b77c876169623808ea1f00dd61aa6e6e92e16dcf40dd58ff9f3935850ecbb1a"
+        },
+        "nonvacuity": "The lower-bound hypothesis holds at the real number three and throughout the interval from three to four. The summation range contains the first three indices for all these cutoffs below four.",
+        "preparer": "site-publication-2ce5e6daf02ebf4c54c17893ea92406ba431511d",
+        "reviewer": "site-review-zgQfWfxWycd1iEMDyE_H9Uz1uT-TfOPI67kj_2o2x8A",
+        "source_sha256": "77c43879ad46c774ec16451da55a92666a68b1d0a90e67de5be13d2312504ad7",
+        "target_digest": "99b15f441df59961430d54bc07a32b840de213becb7b2cd13fc6afc1ae4c40e7"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "2ce5e6daf02ebf4c54c17893ea92406ba431511d",
         "sha256": "77c43879ad46c774ec16451da55a92666a68b1d0a90e67de5be13d2312504ad7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "99b15f441df59961430d54bc07a32b840de213becb7b2cd13fc6afc1ae4c40e7"
     }
   }
