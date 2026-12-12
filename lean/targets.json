@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031233-8A21-NormalizedParityWeightedReciprocalSumHasStrictLowerBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a real cutoff $x\\ge 3$, define the parity-weighted reciprocal sum\n$$\nT(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\nIs it true that every real $x\\ge 3$ satisfies\n$$\nT(x)\\sqrt{x}>-\\frac{23}{10}\\,?\n$$",
+          "title": "Sun’s lower bound for the square-root-normalized parity-weighted reciprocal sum",
+          "value": "The conjecture gives an explicit lower bound for a square-root-normalized reciprocal sum whose signs depend on the parities of the integer and its prime factor count."
+        },
+        "zh": {
+          "statement": "对实截点 $x\\ge 3$，定义奇偶加权倒数和\n$$\nT(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\n是否对每个实数 $x\\ge 3$ 都有\n$$\nT(x)\\sqrt{x}>-\\frac{23}{10}\\,?\n$$",
+          "title": "孙智伟关于平方根归一化奇偶加权倒数和的下界",
+          "value": "这项猜想对平方根归一化的倒数和提出一个显式下界，每项的符号由整数及其素因子总数的奇偶性决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Preprint page seven, Hypothesis One dot One, part two, final lower bound. The reciprocal sum is defined in Equation One dot Twenty-Two.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed the lower bound. In Remark One dot Five he reports a finite computation for part two of the hypothesis up to two billion.",
+        "revision": "2ce5e6daf02ebf4c54c17893ea92406ba431511d",
+        "sha256": "77c43879ad46c774ec16451da55a92666a68b1d0a90e67de5be13d2312504ad7"
+      },
+      "state": "preparing",
+      "target_digest": "99b15f441df59961430d54bc07a32b840de213becb7b2cd13fc6afc1ae4c40e7"
+    }
+  }
 }
