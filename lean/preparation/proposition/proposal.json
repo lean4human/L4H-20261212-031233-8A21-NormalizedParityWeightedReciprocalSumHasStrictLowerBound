@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a real cutoff $x\\ge 3$, define the parity-weighted reciprocal sum",
+      "id": "real-cutoff",
+      "lean_fragment": "∀ x : ℝ, (3 : ℝ) ≤ x →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The index $n$ runs through the positive integers up to and including $\\lfloor x\\rfloor$.",
+      "id": "inclusive-index",
+      "lean_fragment": "Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, the function $\\Omega(n)$ counts prime factors with multiplicity, with $\\Omega(1)=0$.",
+      "id": "prime-factor-count",
+      "lean_fragment": "n.primeFactorsList.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{n-\\Omega(n)}}{n}.",
+      "id": "weighted-reciprocal",
+      "lean_fragment": "(fun n => (-1 : ℝ) ^ (n + n.primeFactorsList.length) / (n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The factor $\\sqrt{x}$ uses the real cutoff itself.",
+      "id": "real-normalization",
+      "lean_fragment": "Real.sqrt x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that every real $x\\ge 3$ satisfies\n$$\nT(x)\\sqrt{x}>-\\frac{23}{10}\\,?\n$$",
+      "id": "strict-lower-bound",
+      "lean_fragment": "    (-23 : ℝ) / 10 <\n      (Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n        (fun n => (-1 : ℝ) ^ (n + n.primeFactorsList.length) / (n : ℝ))) * Real.sqrt x",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2ce5e6daf02ebf4c54c17893ea92406ba431511d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement quantifies over real cutoffs starting at three, includes each positive integer up to the floor in the sum, and multiplies the sum by the square root of the actual cutoff. It gives the proposed lower bound by an exact rational number.",
+      "credit": "Zhi-Wei Sun stated this lower bound in the second part of Hypothesis One dot One in the thirteenth preprint version of On a Pair of Zeta Functions, dated 2016. In Remark One dot Five he reports a finite numerical check of part two up to two billion.",
+      "motivation": "Sun asks for a uniform strict lower bound on a reciprocal sum after square root normalization. The sign of each summand reflects the parities of its index and of the total number of its prime factors.",
+      "statement": "For a real cutoff $x\\ge 3$, define the parity-weighted reciprocal sum\n$$\nT(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\nIs it true that every real $x\\ge 3$ satisfies\n$$\nT(x)\\sqrt{x}>-\\frac{23}{10}\\,?\n$$",
+      "title": "Sun’s lower bound for the square-root-normalized parity-weighted reciprocal sum"
+    },
+    "zh": {
+      "contribution": "形式化陈述量化从三起的所有实截点，求和计及从一到截点下取整的全部正整数。归一化使用实截点本身的平方根，下界用精确有理数表示。",
+      "credit": "孙智伟在二零一六年第十三版预印本《一对泽塔函数》的假设一点一第二部分提出这条下界，并在备注一点五报告了对第二部分核查至二十亿的有限计算。",
+      "motivation": "孙智伟询问按平方根归一化的倒数和是否有统一的严格下界。各项的符号取决于指标与其素因子总数的奇偶性。",
+      "statement": "对实截点 $x\\ge 3$，定义奇偶加权倒数和\n$$\nT(x)=\\sum_{\\substack{n\\in\\mathbb{Z}_{>0}\\\\n\\le x}}\\frac{(-1)^{n-\\Omega(n)}}{n}.\n$$\n是否对每个实数 $x\\ge 3$ 都有\n$$\nT(x)\\sqrt{x}>-\\frac{23}{10}\\,?\n$$",
+      "title": "孙智伟关于平方根归一化奇偶加权倒数和的下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031233-8A21-NormalizedParityWeightedReciprocalSumHasStrictLowerBound",
+  "review_scope": {
+    "boundary_cases": "The real cutoff three is allowed and includes the index three. At the index one the prime factor list is empty and the summand is negative one. At any integer cutoff the sum includes its last index.",
+    "correspondence": {
+      "conclusion": "The product of the reciprocal sum and the square root of the real cutoff is strictly greater than negative twenty-three tenths.",
+      "correspondence": "Lean quantifies over the reals, uses a closed natural-number interval through the natural floor, counts the full list of prime factors, uses an exponent of matching parity, and writes the strict lower bound with the smaller real quantity on the left.",
+      "definitions": "Each term is the reciprocal of a positive integer multiplied by negative one to an exponent of the same parity as the index minus its prime factor count with multiplicity. The positive indices stop at the floor of the cutoff.",
+      "hypotheses": "The cutoff ranges over all real numbers at least three. The indices in the finite sum range over positive integers.",
+      "reviewer": "site-review-zgQfWfxWycd1iEMDyE_H9Uz1uT-TfOPI67kj_2o2x8A",
+      "scope": "The source separately asserts this lower bound in the last clause of part two. This target expresses that clause and the definitions it uses.",
+      "source_statement": "The final assertion in part two of Hypothesis One dot One on preprint page seven asks for a strict lower bound for the square root normalized reciprocal sum. Equation One dot Twenty-Two defines the sum used in the bound."
+    },
+    "dependencies": "The statement uses Mathlib for real numbers, real square roots, the natural floor, finite interval sums and the multiplicity list of prime factors. Sun defines the counting function in the abstract and the reciprocal sum on page seven.",
+    "domains": "The cutoff and the reciprocal sum are real. The summation index and the prime factor count are natural numbers, and each index used as a real denominator is positive.",
+    "nonvacuity": "The lower-bound hypothesis holds at the real number three and throughout the interval from three to four. The summation range contains the first three indices for all these cutoffs below four.",
+    "preparer": "site-publication-2ce5e6daf02ebf4c54c17893ea92406ba431511d",
+    "reviewer": "site-review-zgQfWfxWycd1iEMDyE_H9Uz1uT-TfOPI67kj_2o2x8A",
+    "source_sha256": "77c43879ad46c774ec16451da55a92666a68b1d0a90e67de5be13d2312504ad7",
+    "target_digest": "99b15f441df59961430d54bc07a32b840de213becb7b2cd13fc6afc1ae4c40e7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Preprint page seven, Hypothesis One dot One, part two, final lower bound. The reciprocal sum is defined in Equation One dot Twenty-Two.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the lower bound. In Remark One dot Five he reports a finite computation for part two of the hypothesis up to two billion.",
+    "revision": "2ce5e6daf02ebf4c54c17893ea92406ba431511d",
+    "sha256": "77c43879ad46c774ec16451da55a92666a68b1d0a90e67de5be13d2312504ad7"
+  },
+  "source_digest": "77c43879ad46c774ec16451da55a92666a68b1d0a90e67de5be13d2312504ad7",
+  "sources": {
+    "README.md": {
+      "sha256": "77c43879ad46c774ec16451da55a92666a68b1d0a90e67de5be13d2312504ad7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, (3 : ℝ) ≤ x →\n    (-23 : ℝ) / 10 <\n      (Finset.sum (Finset.Icc (1 : ℕ) (Nat.floor x))\n        (fun n => (-1 : ℝ) ^ (n + n.primeFactorsList.length) / (n : ℝ))) * Real.sqrt x\n",
+    "state": "preparing",
+    "target_digest": "99b15f441df59961430d54bc07a32b840de213becb7b2cd13fc6afc1ae4c40e7"
+  },
+  "target_id": "proposition"
+}
